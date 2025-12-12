@@ -16,4 +16,10 @@ Rails.application.routes.draw do
     post "/login", to: "users#login"
     get "/logout", to: "users#logout"
   end
+
+  resources :candidates, only: [:create] do
+    resources :votes, only: [:create] # nested route for creating votes for a specific candidate
+  end
+
+  resources :votes, only: [:index]
 end
