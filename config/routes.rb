@@ -9,5 +9,11 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
   # Defines the root path route ("/")
-  root "home#index"
+  root to: "home#index"
+
+  resources :users, only: [:index]
+  resource :user, only: [] do
+    post "/login", to: "users#login"
+    get "/logout", to: "users#logout"
+  end
 end

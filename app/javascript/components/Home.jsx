@@ -1,8 +1,12 @@
 import React from "react";
+import LoginForm from "./LoginForm";
 
 const Home = ({ message }) => {
   return (
-    <h1>Message: {message}</h1>
+    <div>
+      <h1>{message}</h1>
+      <div><LoginForm /></div>
+    </div>
   );
 };
 
