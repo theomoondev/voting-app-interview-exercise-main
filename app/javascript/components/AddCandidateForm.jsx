@@ -18,7 +18,7 @@ const AddCandidateForm = () => {
         })
         .then(response => {
             console.log(response);
-            // TODO: do we want a redirect here?
+            location.href = response.data.redirect_link;
         })
         .catch(error => {
             console.log(error); // TODO: simply logging the error for now; might want to show some to user

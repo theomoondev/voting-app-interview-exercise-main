@@ -17,7 +17,7 @@ class VotesController < ApplicationController
     if current_user.has_voted?
       render json: { error: "User has already voted" }, status: :forbidden
     elsif @vote.save
-      render json: { message: "Your vote for #{@candidate.name} was successfully recorded.", redirect_link: votes_path}, status: :created
+      render json: { message: "Your vote for #{@candidate.name} was successfully recorded.", redirect_link: results_candidate_path}, status: :created
     else
       render json: { error: "Error recording vote: " + @vote.errors.full_messages.to_sentence, redirect_link: votes_path }, status: :bad_request
     end

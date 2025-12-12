@@ -10,12 +10,14 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_12_12_203728) do
+ActiveRecord::Schema[7.0].define(version: 2025_12_12_222804) do
   create_table "candidates", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "votes_count", default: 0, null: false
     t.index ["name"], name: "index_candidates_on_name", unique: true
+    t.index ["votes_count"], name: "index_candidates_on_votes_count"
   end
 
   create_table "users", force: :cascade do |t|
