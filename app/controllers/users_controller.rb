@@ -11,10 +11,10 @@ class UsersController < ApplicationController
     if existing_user # login
       # in a real app, we would probably verify/update zip code here too
       session[:user_id] = existing_user.id
-      render json: { message: "Logged in as #{existing_user.email}", redirect_link: votes_path }, status: :ok
+      render json: { message: "Logged in as #{existing_user.email}", redirect_link: vote_path }, status: :ok
     elsif @user.save # signup and login
       session[:user_id] = @user.id
-      render json: { message: "User created and logged in as #{@user.email}", redirect_link: votes_path }, status: :created
+      render json: { message: "User created and logged in as #{@user.email}", redirect_link: vote_path }, status: :created
     else
       render json: { error: "Error logging in: " + @user.errors.full_messages.to_sentence, redirect_link: logout_user_path }, status: :bad_request
       return

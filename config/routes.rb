@@ -15,9 +15,11 @@ Rails.application.routes.draw do
   end
 
   resources :candidates, only: [:create] do
-    get '/results', to: 'candidates#index', on: :collection
     resources :votes, only: [:create] # nested route for creating votes for a specific candidate
   end
 
-  resources :votes, only: [:index]
+  resource :vote, only: [:index] do
+    get "/", to: "votes#index"
+    get "/results", to: "votes#results"
+  end
 end

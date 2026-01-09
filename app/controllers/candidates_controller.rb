@@ -1,15 +1,8 @@
 class CandidatesController < ApplicationController
-  skip_before_action :authenticate_user!, only: [:index]
   before_action only: [:create] do
     unless can_create?
       render json: { error: "User not allowed to create a new candidate." }, status: :forbidden
     end
-  end
-
-  # results page is technically out of scope for this exercise/role, but it ended up being a small change
-  def index
-    @candidates = Candidate.all.sort_by { |c| -c.votes_count } # wireframe shows unsorted, but adding this for usability
-    @message = "Results"
   end
 
   def create
@@ -31,7 +24,7 @@ class CandidatesController < ApplicationController
     if result
       render json: { message: "Your write-in candidate #{@candidate.name} was successfully created and your vote recorded.", redirect_link: results_candidates_path }, status: :created
     else
-      render json: { error: "Error creating candidate: " + @candidate.errors.full_messages.to_sentence, redirect_link: votes_path }, status: :bad_request
+      render json: { error: "Error creating candidate: " + @candidate.errors.full_messages.to_sentence, redirect_link: vote_path }, status: :bad_request
     end
   end
 
